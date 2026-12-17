@@ -1,0 +1,14 @@
+﻿<ContentPage
+    x:Class="TelerikRadCollectionViewSwipeTemplateRepro.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Swipe Template Repro">
+    <VerticalStackLayout
+        Padding="24"
+        HorizontalOptions="Center"
+        Spacing="12"
+        VerticalOptions="Center">
+        <Button Clicked="OnOpenRepro" Text="Open without workaround" />
+        <Button Clicked="OnOpenWithWorkaround" Text="Open with workaround" />
+    </VerticalStackLayout>
+</ContentPage>

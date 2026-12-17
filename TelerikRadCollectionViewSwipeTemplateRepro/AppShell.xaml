@@ -1,0 +1,11 @@
+<Shell
+    x:Class="TelerikRadCollectionViewSwipeTemplateRepro.AppShell"
+    xmlns:local="clr-namespace:TelerikRadCollectionViewSwipeTemplateRepro"
+    Title="TelerikRadCollectionViewSwipeTemplateRepro">
+
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+
+</Shell>

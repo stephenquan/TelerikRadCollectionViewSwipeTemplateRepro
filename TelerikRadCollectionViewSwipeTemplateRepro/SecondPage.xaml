@@ -1,0 +1,60 @@
+<ContentPage
+    x:Class="TelerikRadCollectionViewSwipeTemplateRepro.SecondPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:TelerikRadCollectionViewSwipeTemplateRepro"
+    xmlns:telerik="http://schemas.telerik.com/2022/xaml/maui"
+    x:DataType="local:ProduceModel">
+    <Grid
+        Padding="24"
+        RowDefinitions="Auto,Auto,*"
+        RowSpacing="12">
+        <Label Text="Swipe a row left to reveal Details and Remove. The market sample cannot be removed." />
+        <Label Grid.Row="1" Text="{Binding LastAction}" />
+        <telerik:RadCollectionView
+            x:Name="ProduceList"
+            Grid.Row="2"
+            EndSwipeLength="180"
+            IsItemSwipeEnabled="True"
+            ItemsSource="{Binding Items}"
+            SelectionMode="None"
+            StartSwipeLength="0"
+            SwipeThreshold="0">
+            <telerik:RadCollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:InstanceItem">
+                    <Grid
+                        Padding="12,8"
+                        BindingContextChanged="OnItemContextChanged"
+                        ColumnDefinitions="*,Auto,Auto"
+                        ColumnSpacing="12">
+                        <Label Text="{Binding Name}" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="{Binding UsdPrice}" VerticalOptions="Center" />
+                        <Button
+                            Grid.Column="2"
+                            Command="{Binding OpenCommand, Source={RelativeSource AncestorType={x:Type local:ProduceModel}}, x:DataType=local:ProduceModel}"
+                            CommandParameter="{Binding .}"
+                            Text="Open" />
+                    </Grid>
+                </DataTemplate>
+            </telerik:RadCollectionView.ItemTemplate>
+            <telerik:RadCollectionView.EndSwipeTemplate>
+                <DataTemplate x:DataType="local:InstanceItem">
+                    <Grid
+                        BindingContextChanged="OnSwipeContextChanged"
+                        ColumnDefinitions="90,90"
+                        VerticalOptions="Center">
+                        <Button
+                            Command="{Binding ShowDetailsCommand, Source={RelativeSource AncestorType={x:Type local:ProduceModel}}, x:DataType=local:ProduceModel}"
+                            CommandParameter="{Binding .}"
+                            Text="Details" />
+                        <Button
+                            Grid.Column="1"
+                            Command="{Binding RemoveCommand, Source={RelativeSource AncestorType={x:Type local:ProduceModel}}, x:DataType=local:ProduceModel}"
+                            CommandParameter="{Binding .}"
+                            Text="Remove" />
+                    </Grid>
+                </DataTemplate>
+            </telerik:RadCollectionView.EndSwipeTemplate>
+        </telerik:RadCollectionView>
+    </Grid>
+</ContentPage>
